@@ -49,7 +49,7 @@ export function AdminLogin() {
             autoComplete="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-ink/70 px-4 focus:border-flare focus:outline-none"
+            className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-field px-4 focus:border-accent focus:outline-none"
           />
         </label>
         <label className="mt-4 block text-sm">
@@ -59,15 +59,15 @@ export function AdminLogin() {
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-ink/70 px-4 focus:border-flare focus:outline-none"
+            className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-field px-4 focus:border-accent focus:outline-none"
           />
         </label>
-        <p aria-live="polite" className="min-h-6 pt-3 text-sm text-flare-soft">
+        <p aria-live="polite" className="min-h-6 pt-3 text-sm text-danger">
           {error}
         </p>
         <button
           disabled={busy}
-          className="mt-1 h-12 w-full rounded-xl bg-cream font-display text-lg font-extrabold tracking-wider text-ink uppercase disabled:opacity-60"
+          className="mt-1 h-12 w-full rounded-xl bg-fg font-display text-lg font-extrabold tracking-wider text-on-accent uppercase disabled:opacity-60"
         >
           {busy ? "Checking…" : "Enter"}
         </button>

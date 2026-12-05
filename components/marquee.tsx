@@ -4,7 +4,7 @@ export function Marquee({ items, className = "" }: { items: string[]; className?
       {items.map((t, i) => (
         <span key={i} className="flex items-center">
           <span className="px-6 whitespace-nowrap">{t}</span>
-          <span className="text-flare" aria-hidden>
+          <span className="text-accent" aria-hidden>
             ✦
           </span>
         </span>

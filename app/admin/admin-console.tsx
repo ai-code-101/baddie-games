@@ -34,25 +34,25 @@ export function AdminConsole({ initial }: { initial: AdminPayload }) {
         <h1 className="mt-1 font-display text-5xl font-black tracking-wide uppercase sm:text-6xl">Run the night</h1>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Kpi label="Checked in" value={`${checkedIn}`} sub={`/ ${people}`} pct={checkedIn / people} color="var(--color-mint)" />
-          <Kpi label="Pitch ratings" value={`${data.ballotsCast.pitch}`} sub={data.settings.pitchOpen ? "open" : "closed"} color="var(--color-flare)" />
-          <Kpi label="Gift ratings" value={`${data.ballotsCast.gifting}`} sub={data.settings.giftingOpen ? "open" : "closed"} color="var(--color-lilac)" />
+          <Kpi label="Checked in" value={`${checkedIn}`} sub={`/ ${people}`} pct={checkedIn / people} color="var(--color-sage)" />
+          <Kpi label="Pitch ratings" value={`${data.ballotsCast.pitch}`} sub={data.settings.pitchOpen ? "open" : "closed"} color="var(--color-accent)" />
+          <Kpi label="Gift ratings" value={`${data.ballotsCast.gifting}`} sub={data.settings.giftingOpen ? "open" : "closed"} color="var(--color-mauve)" />
           <Kpi label="Leader" value={data.teams[0]?.total ? data.teams[0].name : "—"} sub={data.teams[0]?.total ? `${data.teams[0].total} pts` : ""} small />
         </div>
 
-        {error && <p className="mt-4 text-sm text-flare-soft">{error}</p>}
+        {error && <p className="mt-4 text-sm text-danger">{error}</p>}
 
-        <div role="tablist" className="sticky top-16 z-30 -mx-4 mt-8 flex gap-1 border-b border-line bg-ink/80 px-4 backdrop-blur-xl sm:mx-0 sm:px-0">
+        <div role="tablist" className="sticky top-16 z-30 -mx-4 mt-8 flex gap-1 border-b border-line bg-bg/85 px-4 backdrop-blur-xl sm:mx-0 sm:px-0">
           {TABS.map((t) => (
             <button
               key={t.id}
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`relative px-4 py-3 text-sm transition-colors ${tab === t.id ? "text-cream" : "text-dim hover:text-mute"}`}
+              className={`relative px-4 py-3 text-sm transition-colors ${tab === t.id ? "text-fg" : "text-dim hover:text-mute"}`}
             >
               {t.label}
-              {tab === t.id && <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-flare" />}
+              {tab === t.id && <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent" />}
             </button>
           ))}
         </div>
@@ -64,7 +64,7 @@ export function AdminConsole({ initial }: { initial: AdminPayload }) {
         </div>
       </main>
       {toast && (
-        <div role="status" className="fixed inset-x-4 bottom-6 z-50 mx-auto max-w-sm rounded-xl border border-line-strong bg-ink-3 px-4 py-3 text-center text-sm shadow-2xl animate-rise">
+        <div role="status" className="fixed inset-x-4 bottom-6 z-50 mx-auto max-w-sm rounded-xl border border-line-strong bg-raised px-4 py-3 text-center text-sm shadow-2xl animate-rise">
           {toast}
         </div>
       )}
@@ -84,7 +84,7 @@ function Kpi({ label, value, sub, pct, color, small }: { label: string; value: s
         {sub && <span className="ml-1.5 font-mono text-xs font-normal text-dim normal-case">{sub}</span>}
       </p>
       {pct !== undefined && (
-        <div className="mt-3 h-1 overflow-hidden rounded-full bg-ink-4">
+        <div className="mt-3 h-1 overflow-hidden rounded-full bg-tint">
           <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${pct * 100}%`, background: color }} />
         </div>
       )}
@@ -132,14 +132,14 @@ function CheckIn({ data, setData, refresh, say }: Sub & { setData: React.Dispatc
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search a name at the door…"
-          className="h-12 w-full rounded-xl border border-line bg-ink-2 px-4 placeholder:text-dim focus:border-flare focus:outline-none sm:max-w-md"
+          className="h-12 w-full rounded-xl border border-line bg-card px-4 text-base placeholder:text-dim focus:border-accent focus:outline-none sm:max-w-md"
         />
-        <div className="flex rounded-full border border-line bg-ink-2 p-1 text-sm">
+        <div className="flex rounded-full border border-line bg-card p-1 text-sm">
           {(["all", "missing", "in"] as const).map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`rounded-full px-3.5 py-1.5 ${filter === f ? "bg-cream text-ink" : "text-mute hover:text-cream"}`}
+              className={`rounded-full px-3.5 py-1.5 ${filter === f ? "bg-fg text-on-accent" : "text-mute hover:text-fg"}`}
             >
               {f === "all" ? "All" : f === "missing" ? "Still missing" : "Arrived"}
             </button>
@@ -162,12 +162,12 @@ function CheckIn({ data, setData, refresh, say }: Sub & { setData: React.Dispatc
                   onClick={() => toggle(m.id, !m.present)}
                   aria-pressed={m.present}
                   className={`flex min-h-14 items-center gap-2.5 rounded-xl border px-3 text-left text-sm transition-all active:scale-[0.98] ${
-                    m.present ? "border-mint/50 bg-mint/10 text-cream" : "border-line bg-ink/60 text-mute hover:border-line-strong"
+                    m.present ? "border-sage/50 bg-sage/10 text-fg" : "border-line bg-field text-mute hover:border-line-strong"
                   }`}
                 >
                   <span
                     className={`grid size-6 shrink-0 place-items-center rounded-full border transition-colors ${
-                      m.present ? "border-mint bg-mint text-ink" : "border-line-strong"
+                      m.present ? "border-sage bg-sage text-on-accent" : "border-line-strong"
                     }`}
                   >
                     {m.present && (
@@ -191,7 +191,7 @@ function CheckIn({ data, setData, refresh, say }: Sub & { setData: React.Dispatc
 function Voting({ data, refresh, say }: Sub) {
   const [busy, setBusy] = useState<Category | null>(null);
   const open = (c: Category) => (c === "pitch" ? data.settings.pitchOpen : data.settings.giftingOpen);
-  const colors: Record<Category, string> = { pitch: "var(--color-flare)", gifting: "var(--color-lilac)" };
+  const colors: Record<Category, string> = { pitch: "var(--color-accent)", gifting: "var(--color-mauve)" };
 
   async function toggle(c: Category) {
     setBusy(c);
@@ -231,10 +231,10 @@ function Voting({ data, refresh, say }: Sub) {
                 aria-checked={on}
                 aria-label={`${CATEGORY_META[c].label} voting`}
                 className="relative h-9 w-16 shrink-0 rounded-full border transition-colors disabled:opacity-60"
-                style={on ? { background: colors[c], borderColor: colors[c] } : { background: "var(--color-ink-4)", borderColor: "var(--color-line-strong)" }}
+                style={on ? { background: colors[c], borderColor: colors[c] } : { background: "var(--color-tint)", borderColor: "var(--color-line-strong)" }}
               >
                 <span
-                  className="absolute top-1 size-[26px] rounded-full bg-cream shadow transition-all"
+                  className="absolute top-1 size-[26px] rounded-full bg-card shadow transition-all"
                   style={{ left: on ? "calc(100% - 30px)" : "4px" }}
                 />
               </button>
@@ -248,7 +248,7 @@ function Voting({ data, refresh, say }: Sub) {
                     <span className="font-mono text-xs text-dim">{String(t.number).padStart(2, "0")}</span>
                     <span className="truncate">{t.name}</span>
                     <span className="flex items-center gap-2">
-                      <span className="h-1 flex-1 overflow-hidden rounded-full bg-ink-4">
+                      <span className="h-1 flex-1 overflow-hidden rounded-full bg-tint">
                         <span className="block h-full rounded-full" style={{ width: `${(n / maxBallots) * 100}%`, background: colors[c] }} />
                       </span>
                       <span className="w-5 text-right font-mono text-[0.6875rem] text-dim tabular">{n}</span>
@@ -309,7 +309,7 @@ function Bonus({ data, refresh, say }: Sub) {
             required
             value={teamId}
             onChange={(e) => setTeamId(e.target.value)}
-            className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-ink/70 px-3 focus:border-flare focus:outline-none"
+            className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-field px-3 focus:border-accent focus:outline-none"
           >
             <option value="" disabled>
               Choose a pair…
@@ -329,7 +329,7 @@ function Bonus({ data, refresh, say }: Sub) {
                 type="button"
                 key={p}
                 onClick={() => setPoints(p)}
-                className={`h-10 rounded-lg border px-3 font-mono text-sm ${points === p ? "border-cream bg-cream text-ink" : "border-line text-mute hover:text-cream"}`}
+                className={`h-10 rounded-lg border px-3 font-mono text-sm ${points === p ? "border-fg bg-fg text-on-accent" : "border-line text-mute hover:text-fg"}`}
               >
                 {p > 0 ? `+${p}` : p}
               </button>
@@ -338,7 +338,7 @@ function Bonus({ data, refresh, say }: Sub) {
               type="number"
               value={points}
               onChange={(e) => setPoints(parseInt(e.target.value || "0", 10))}
-              className="h-10 w-24 rounded-lg border border-line-strong bg-ink/70 px-3 font-mono focus:border-flare focus:outline-none"
+              className="h-10 w-24 rounded-lg border border-line-strong bg-field px-3 font-mono focus:border-accent focus:outline-none"
               aria-label="Custom points"
             />
           </div>
@@ -350,12 +350,12 @@ function Bonus({ data, refresh, say }: Sub) {
             maxLength={80}
             onChange={(e) => setReason(e.target.value)}
             placeholder="e.g. Best dressed pair"
-            className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-ink/70 px-4 placeholder:text-dim focus:border-flare focus:outline-none"
+            className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-field px-4 placeholder:text-dim focus:border-accent focus:outline-none"
           />
         </label>
         <button
           disabled={busy || !teamId || !points}
-          className="mt-5 h-12 w-full rounded-xl bg-flare font-display text-lg font-extrabold tracking-wider text-ink uppercase disabled:opacity-50"
+          className="mt-5 h-12 w-full rounded-xl bg-accent font-display text-lg font-extrabold tracking-wider text-on-accent uppercase disabled:opacity-50"
         >
           {points < 0 ? `Deduct ${-points}` : `Award ${points || ""}`}
         </button>
@@ -369,7 +369,7 @@ function Bonus({ data, refresh, say }: Sub) {
           <ul className="mt-3 divide-y divide-line border-t border-line">
             {data.bonuses.map((b) => (
               <li key={b.id} className="flex items-center gap-3 px-5 py-3 text-sm">
-                <span className={`w-14 font-display text-2xl font-bold tabular ${b.points > 0 ? "text-mint" : "text-flare-soft"}`}>
+                <span className={`w-14 font-display text-2xl font-bold tabular ${b.points > 0 ? "text-sage" : "text-danger"}`}>
                   {b.points > 0 ? "+" : ""}
                   {b.points}
                 </span>
@@ -379,7 +379,7 @@ function Bonus({ data, refresh, say }: Sub) {
                     {b.reason} · {new Date(b.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                   </span>
                 </span>
-                <button onClick={() => remove(b.id)} className="rounded-lg px-2 py-1 text-xs text-dim hover:bg-ink-4 hover:text-cream">
+                <button onClick={() => remove(b.id)} className="rounded-lg px-2 py-1 text-xs text-dim hover:bg-tint hover:text-fg">
                   Undo
                 </button>
               </li>

@@ -30,7 +30,8 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/75 backdrop-blur-xl">
+    <>
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Wordmark href={who ? "/play" : "/"} />
         {nav && (
@@ -42,7 +43,7 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
                 key={l.href}
                 href={l.href}
                 className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-                  active ? "bg-cream text-ink" : "text-mute hover:bg-ink-3 hover:text-cream"
+                  active ? "bg-fg text-on-accent" : "text-mute hover:bg-raised hover:text-fg"
                 }`}
               >
                 {l.label}
@@ -61,7 +62,7 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
               <button
                 onClick={logout}
                 disabled={busy}
-                className="rounded-full px-3 py-1.5 text-sm text-mute transition-colors hover:bg-ink-3 hover:text-cream disabled:opacity-50"
+                className="rounded-full px-3 py-1.5 text-sm text-mute transition-colors hover:bg-raised hover:text-fg disabled:opacity-50"
               >
                 Sign out
               </button>
@@ -69,28 +70,61 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
           ) : (
             <Link
               href={path === "/leaderboard" ? "/" : "/leaderboard"}
-              className="rounded-full border border-line-strong px-4 py-1.5 text-sm transition-colors hover:border-cream"
+              className="rounded-full border border-line-strong px-4 py-1.5 text-sm transition-colors hover:border-fg"
             >
               {path === "/leaderboard" ? "Sign in" : "Leaderboard"}
             </Link>
           )}
         </div>
       </div>
-      {nav && (
-      <nav className="flex border-t border-line sm:hidden">
-        {LINKS.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className={`flex-1 py-2.5 text-center text-sm ${path === l.href ? "text-cream" : "text-dim"}`}
-          >
-            {l.label}
-            {path === l.href && <span className="mx-auto mt-1 block h-0.5 w-6 rounded-full bg-flare" />}
-          </Link>
-        ))}
-      </nav>
-      )}
     </header>
+    {nav && (
+      // Phones: primary nav sits at the bottom, within thumb reach.
+      <nav
+        aria-label="Primary"
+        className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/90 backdrop-blur-xl sm:hidden"
+      >
+        <div className="flex h-16">
+          {LINKS.map((l) => {
+            const active = path === l.href;
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative flex flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium tracking-wide ${
+                  active ? "text-accent" : "text-mute"
+                }`}
+              >
+                {active && <span className="absolute top-0 h-0.5 w-10 rounded-full bg-accent" />}
+                <NavIcon name={l.href} />
+                {l.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    )}
+    </>
+  );
+}
+
+function NavIcon({ name }: { name: string }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 24 24" className="size-[22px]" aria-hidden>
+      {name === "/play" ? (
+        <>
+          <circle cx="12" cy="12" r="8.5" {...common} />
+          <path d="m12 7.5 1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4Z" {...common} />
+        </>
+      ) : (
+        <>
+          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" {...common} />
+          <path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5" {...common} />
+        </>
+      )}
+    </svg>
   );
 }
 
@@ -100,7 +134,7 @@ export function Initials({ name, hot = false, className = "" }: { name: string; 
   return (
     <span
       className={`grid size-7 shrink-0 place-items-center rounded-full font-mono text-[0.625rem] font-semibold tracking-wider ${
-        hot ? "bg-flare text-ink" : "bg-ink-4 text-cream"
+        hot ? "bg-accent text-on-accent" : "bg-tint text-fg"
       } ${className}`}
       aria-hidden
     >

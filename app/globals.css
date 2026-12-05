@@ -1,22 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0d0c0a;
-  --color-ink-2: #14120f;
-  --color-ink-3: #1c1915;
-  --color-ink-4: #26221c;
-  --color-line: rgb(244 238 227 / 0.09);
-  --color-line-strong: rgb(244 238 227 / 0.18);
-  --color-cream: #f4eee3;
-  --color-mute: #a69e92;
-  --color-dim: #6e675d;
-  --color-flare: #ff5a1f;
-  --color-flare-soft: #ff7a45;
-  --color-gold: #f2c14e;
-  --color-silver: #cfd3da;
-  --color-bronze: #d38b5d;
-  --color-mint: #6fd3a8;
-  --color-lilac: #b79cff;
+  /* Palette (as supplied) */
+  --color-powder-petal: #e8d1c5;
+  --color-powder-petal-2: #eddcd2;
+  --color-linen: #fff1e6;
+  --color-parchment: #f0efeb;
+  --color-powder-petal-3: #eeddd3;
+  --color-parchment-2: #edede8;
+
+  /* Surfaces, built from the palette */
+  --color-bg: var(--color-powder-petal-2);
+  --color-card: var(--color-linen);
+  --color-raised: var(--color-linen);
+  --color-field: var(--color-parchment);
+  --color-tint: var(--color-powder-petal);
+  --color-line: rgb(52 37 31 / 0.1);
+  --color-line-strong: rgb(52 37 31 / 0.2);
+
+  /* Ink and accents: deeper tones of the same warm family, for contrast */
+  --color-fg: #34251f;
+  --color-mute: #76625a;
+  --color-dim: #8c766b;
+  --color-on-accent: var(--color-linen);
+  --color-accent: #ad4f35;
+  --color-danger: #a3402a;
+  --color-sage: #5f8a6a;
+  --color-mauve: #8a6487;
+  --color-gold: #b07f22;
+  --color-silver: #7f8791;
+  --color-bronze: #a5643d;
 
   --font-display: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
@@ -35,52 +48,64 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes pulse-dot {
-    0%, 100% { box-shadow: 0 0 0 0 rgb(255 90 31 / 0.55); }
-    50% { box-shadow: 0 0 0 6px rgb(255 90 31 / 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgb(173 79 53 / 0.5); }
+    50% { box-shadow: 0 0 0 6px rgb(173 79 53 / 0); }
   }
 }
 
 @layer base {
-html {
-  background: var(--color-ink);
-  color: var(--color-cream);
-  color-scheme: dark;
-  -webkit-tap-highlight-color: transparent;
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    min-height: 100dvh;
+    background:
+      radial-gradient(1100px 560px at 90% -10%, var(--color-linen), transparent 65%),
+      radial-gradient(900px 600px at -10% 110%, var(--color-powder-petal), transparent 60%),
+      var(--color-bg);
+    background-attachment: fixed;
+    overscroll-behavior-y: none;
+  }
+
+  /* A whisper of paper grain. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* No double-tap-to-zoom delay on taps. */
+  button, a, [role="tab"], [role="radio"], [role="option"] {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  font-optical-sizing: auto;
-  min-height: 100dvh;
-  background:
-    radial-gradient(1200px 520px at 85% -10%, rgb(255 90 31 / 0.13), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgb(242 193 78 / 0.06), transparent 60%),
-    var(--color-ink);
-  background-attachment: fixed;
-}
-
-/* Film grain, so flat darks don't band on projectors. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-::selection {
-  background: var(--color-flare);
-  color: var(--color-ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-flare);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 @utility tabular {
@@ -96,14 +121,15 @@ body::before {
 }
 
 @utility panel {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.01)), var(--color-ink-2);
+  background: var(--color-card);
   border: 1px solid var(--color-line);
   border-radius: 20px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 12px 32px -20px rgb(52 37 31 / 0.25);
 }
 
 @utility outline-text {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--color-cream);
+  -webkit-text-stroke: 1.5px var(--color-fg);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -43,36 +43,36 @@ export function LiveBoard({ initial, me }: { initial: BoardPayload; me: { name: 
   return (
     <>
       <TopBar who={me ? { name: me.name } : null} logoutUrl={me ? "/api/logout" : undefined} />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-8 pb-24 sm:px-6 sm:pt-12">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-32 sm:px-6 sm:pt-12 sm:pb-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow flex items-center gap-2">
-              <span className="size-1.5 animate-pulse-dot rounded-full bg-flare" />
+              <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
               Live · <Clock at={data.at} />
             </p>
             <h1 className="mt-3 font-display text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.85] font-black tracking-wide uppercase">
               The <span className="outline-text">Standings</span>
             </h1>
           </div>
-          <div className="flex gap-6 sm:gap-10">
+          <div className="flex w-full justify-between gap-4 sm:w-auto sm:justify-start sm:gap-10">
             <Stat label="Checked in" value={`${checkedIn}`} sub={`of ${people}`} />
             <Stat label="Pitch" value={data.settings.pitchOpen ? "Open" : "Closed"} hot={data.settings.pitchOpen} />
             <Stat label="Gifting" value={data.settings.giftingOpen ? "Open" : "Closed"} hot={data.settings.giftingOpen} />
           </div>
         </div>
 
-        {error && <p className="mt-4 text-sm text-flare-soft">Reconnecting… ({error})</p>}
+        {error && <p className="mt-4 text-sm text-danger">Reconnecting… ({error})</p>}
 
         {!started && (
           <div className="mt-10 rounded-2xl border border-dashed border-line-strong px-6 py-5 text-mute">
-            <span className="text-cream">The board wakes up with the first check-in.</span> Doors open, buddies in,
+            <span className="text-fg">The board wakes up with the first check-in.</span> Doors open, buddies in,
             and the pairs start moving.
           </div>
         )}
 
         <LayoutGroup>
           {/* Podium: 2 · 1 · 3 */}
-          <section className="mt-10 grid grid-cols-3 items-end gap-2 sm:gap-4" aria-label="Top three">
+          <section className="mt-8 grid grid-cols-3 items-end gap-2 sm:mt-10 sm:gap-4" aria-label="Top three">
             {[1, 0, 2].map((idx) => {
               const t = podium[idx];
               if (!t) return <div key={idx} />;
@@ -94,7 +94,7 @@ export function LiveBoard({ initial, me }: { initial: BoardPayload; me: { name: 
                   key={t.id}
                   transition={{ type: "spring", stiffness: 380, damping: 36 }}
                   className={`grid grid-cols-[3rem_1fr_auto] items-center gap-3 border-b border-line py-3.5 sm:grid-cols-[4.5rem_minmax(0,1.1fr)_minmax(0,1fr)_6rem] sm:gap-6 ${
-                    me?.teamId === t.id ? "-mx-3 rounded-xl border-transparent bg-flare/[0.08] px-3 ring-1 ring-flare/40" : ""
+                    me?.teamId === t.id ? "-mx-3 rounded-xl border-transparent bg-accent/[0.08] px-3 ring-1 ring-accent/40" : ""
                   }`}
                 >
                   <span className="flex items-center gap-1.5 font-display text-3xl font-black text-mute tabular sm:text-4xl">
@@ -104,7 +104,7 @@ export function LiveBoard({ initial, me }: { initial: BoardPayload; me: { name: 
                   <div className="min-w-0">
                     <p className="truncate font-display text-xl font-bold tracking-wide uppercase sm:text-2xl">
                       {t.name}
-                      {me?.teamId === t.id && <span className="ml-2 align-middle font-mono text-[0.625rem] text-flare">YOU</span>}
+                      {me?.teamId === t.id && <span className="ml-2 align-middle font-mono text-[0.625rem] text-accent">YOU</span>}
                     </p>
                     <p className="truncate text-xs text-dim">
                       Pair {String(t.number).padStart(2, "0")} · {t.members.map((m) => m.name).join(" & ")}
@@ -131,16 +131,16 @@ export function LiveBoard({ initial, me }: { initial: BoardPayload; me: { name: 
 }
 
 function PodiumCard({ team, place, mine, move }: { team: TeamScore; place: number; mine: boolean; move?: number }) {
-  const heights = ["h-56 sm:h-72", "h-44 sm:h-56", "h-36 sm:h-48"];
+  const heights = ["h-40 sm:h-72", "h-32 sm:h-56", "h-28 sm:h-48"];
   const color = MEDAL[place];
   return (
     <motion.div layout="position" layoutId={team.id} transition={{ type: "spring", stiffness: 300, damping: 34 }} className="flex flex-col">
       <div className="mb-3 px-1 text-center">
-        <p className="line-clamp-2 font-display text-lg leading-tight font-extrabold tracking-wide uppercase sm:text-3xl">
+        <p className="line-clamp-2 font-display text-[0.95rem] leading-[1.05] font-extrabold tracking-wide break-words uppercase sm:text-3xl">
           {team.name}
         </p>
         <p className="mt-1 hidden truncate text-xs text-mute sm:block">{team.members.map((m) => m.name).join(" & ")}</p>
-        {mine && <p className="mt-1 font-mono text-[0.625rem] text-flare">YOUR PAIR</p>}
+        {mine && <p className="mt-1 font-mono text-[0.625rem] text-accent">YOUR PAIR</p>}
       </div>
       <div
         className={`relative flex flex-col items-center justify-start overflow-hidden rounded-t-2xl border border-b-0 pt-4 ${heights[place]}`}
@@ -150,10 +150,10 @@ function PodiumCard({ team, place, mine, move }: { team: TeamScore; place: numbe
         }}
       >
         <span className="absolute inset-x-0 top-0 h-px" style={{ background: color }} />
-        <span className="font-display text-6xl leading-none font-black sm:text-8xl" style={{ color }}>
+        <span className="font-display text-5xl leading-none font-black sm:text-8xl" style={{ color }}>
           {team.rank}
         </span>
-        <span className="mt-2 font-display text-2xl font-bold tabular sm:text-4xl">{team.total}</span>
+        <span className="mt-1 font-display text-2xl font-bold tabular sm:mt-2 sm:text-4xl">{team.total}</span>
         <span className="font-mono text-[0.625rem] tracking-widest text-mute uppercase">points</span>
         {move ? (
           <span className="mt-2">
@@ -172,7 +172,7 @@ function Move({ delta }: { delta?: number }) {
     <motion.span
       initial={{ opacity: 0, y: up ? 6 : -6 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`font-mono text-[0.6875rem] font-semibold ${up ? "text-mint" : "text-flare-soft"}`}
+      className={`font-mono text-[0.6875rem] font-semibold ${up ? "text-sage" : "text-danger"}`}
       aria-label={up ? `up ${delta}` : `down ${-delta}`}
     >
       {up ? "▲" : "▼"}
@@ -185,7 +185,7 @@ function Stat({ label, value, sub, hot }: { label: string; value: string; sub?: 
   return (
     <div>
       <p className="eyebrow">{label}</p>
-      <p className={`mt-1 font-display text-3xl font-bold tabular sm:text-4xl ${hot ? "text-flare" : ""}`}>
+      <p className={`mt-1 font-display text-3xl font-bold tabular sm:text-4xl ${hot ? "text-accent" : ""}`}>
         {value}
         {sub && <span className="ml-1.5 font-mono text-xs font-normal text-dim">{sub}</span>}
       </p>

@@ -1,17 +1,17 @@
 import type { TeamScore } from "@/lib/scoring";
 
 export const SEGMENTS = [
-  { key: "attendance", label: "Attendance", color: "var(--color-mint)" },
-  { key: "pitch", label: "Pitch", color: "var(--color-flare)" },
-  { key: "gifting", label: "Gifting", color: "var(--color-lilac)" },
-  { key: "bonus", label: "Bonus", color: "var(--color-cream)" },
+  { key: "attendance", label: "Attendance", color: "var(--color-sage)" },
+  { key: "pitch", label: "Pitch", color: "var(--color-accent)" },
+  { key: "gifting", label: "Gifting", color: "var(--color-mauve)" },
+  { key: "bonus", label: "Bonus", color: "var(--color-fg)" },
 ] as const;
 
 /** Stacked bar of where a team's points came from, scaled to the leader. */
 export function ScoreBar({ team, max }: { team: TeamScore; max: number }) {
   const scale = max > 0 ? 100 / max : 0;
   return (
-    <div className="flex h-2 w-full gap-[2px] overflow-hidden rounded-full bg-ink-4/70">
+    <div className="flex h-2 w-full gap-[2px] overflow-hidden rounded-full bg-tint/70">
       {SEGMENTS.map((s) => {
         const v = Math.max(0, team[s.key]);
         if (!v) return null;
