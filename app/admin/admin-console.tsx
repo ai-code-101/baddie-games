@@ -36,7 +36,7 @@ export function AdminConsole({ initial }: { initial: AdminPayload }) {
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Kpi label="Checked in" value={`${checkedIn}`} sub={`/ ${people}`} pct={checkedIn / people} color="var(--color-sage)" />
           <Kpi label="Pitch ratings" value={`${data.ballotsCast.pitch}`} sub={data.settings.pitchOpen ? "open" : "closed"} color="var(--color-accent)" />
-          <Kpi label="Gift ratings" value={`${data.ballotsCast.gifting}`} sub={data.settings.giftingOpen ? "open" : "closed"} color="var(--color-mauve)" />
+          <Kpi label="Gift ratings" value={`${data.ballotsCast.gifting}`} sub={data.settings.giftingOpen ? "open" : "closed"} color="var(--color-iris)" />
           <Kpi label="Leader" value={data.teams[0]?.total ? data.teams[0].name : "—"} sub={data.teams[0]?.total ? `${data.teams[0].total} pts` : ""} small />
         </div>
 
@@ -191,7 +191,7 @@ function CheckIn({ data, setData, refresh, say }: Sub & { setData: React.Dispatc
 function Voting({ data, refresh, say }: Sub) {
   const [busy, setBusy] = useState<Category | null>(null);
   const open = (c: Category) => (c === "pitch" ? data.settings.pitchOpen : data.settings.giftingOpen);
-  const colors: Record<Category, string> = { pitch: "var(--color-accent)", gifting: "var(--color-mauve)" };
+  const colors: Record<Category, string> = { pitch: "var(--color-accent)", gifting: "var(--color-iris)" };
 
   async function toggle(c: Category) {
     setBusy(c);

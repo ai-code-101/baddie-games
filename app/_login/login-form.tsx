@@ -73,7 +73,7 @@ export function LoginForm({ people }: { people: P[] }) {
 
   return (
     <form onSubmit={submit} className="panel relative overflow-hidden p-6 sm:p-8" noValidate>
-      <div className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-accent/15 blur-3xl" />
+      <div className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-tint/70 blur-3xl" />
       <p className="eyebrow">Player sign-in</p>
       <h2 className="mt-2 font-display text-4xl font-extrabold tracking-wide uppercase">Enter the games</h2>
       <p className="mt-2 text-sm text-mute">No accounts, no emails. You are you, and your buddy is your key.</p>

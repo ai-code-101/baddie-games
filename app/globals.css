@@ -2,34 +2,35 @@
 
 @theme {
   /* Palette (as supplied) */
-  --color-powder-petal: #e8d1c5;
-  --color-powder-petal-2: #eddcd2;
-  --color-linen: #fff1e6;
-  --color-parchment: #f0efeb;
-  --color-powder-petal-3: #eeddd3;
-  --color-parchment-2: #edede8;
+  --color-carbon-black: #1c1c1c;
+  --color-alabaster-grey: #daddd8;
+  --color-soft-linen: #ecebe4;
+  --color-platinum: #eef0f2;
+  --color-ghost-white: #fafaff;
 
-  /* Surfaces, built from the palette */
-  --color-bg: var(--color-powder-petal-2);
-  --color-card: var(--color-linen);
-  --color-raised: var(--color-linen);
-  --color-field: var(--color-parchment);
-  --color-tint: var(--color-powder-petal);
-  --color-line: rgb(52 37 31 / 0.1);
-  --color-line-strong: rgb(52 37 31 / 0.2);
+  /* Surfaces */
+  --color-bg: var(--color-soft-linen);
+  --color-card: var(--color-ghost-white);
+  --color-raised: var(--color-ghost-white);
+  --color-field: var(--color-platinum);
+  --color-tint: var(--color-alabaster-grey);
+  --color-line: rgb(28 28 28 / 0.1);
+  --color-line-strong: rgb(28 28 28 / 0.2);
 
-  /* Ink and accents: deeper tones of the same warm family, for contrast */
-  --color-fg: #34251f;
-  --color-mute: #76625a;
-  --color-dim: #8c766b;
-  --color-on-accent: var(--color-linen);
-  --color-accent: #ad4f35;
-  --color-danger: #a3402a;
-  --color-sage: #5f8a6a;
-  --color-mauve: #8a6487;
-  --color-gold: #b07f22;
-  --color-silver: #7f8791;
-  --color-bronze: #a5643d;
+  /* Ink: carbon black, with greys for secondary text */
+  --color-fg: var(--color-carbon-black);
+  --color-mute: #5e5e5b;
+  --color-dim: #7d7d78;
+  --color-on-accent: var(--color-ghost-white);
+  --color-accent: var(--color-carbon-black);
+  --color-danger: #b3261e;
+
+  /* Muted colours, only where scores need telling apart */
+  --color-sage: #4f7d63; /* attendance */
+  --color-iris: #5b5f97; /* gifting */
+  --color-gold: #a17a1f;
+  --color-silver: #7d848c;
+  --color-bronze: #9a6440;
 
   --font-display: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
@@ -48,8 +49,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes pulse-dot {
-    0%, 100% { box-shadow: 0 0 0 0 rgb(173 79 53 / 0.5); }
-    50% { box-shadow: 0 0 0 6px rgb(173 79 53 / 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgb(28 28 28 / 0.3); }
+    50% { box-shadow: 0 0 0 6px rgb(28 28 28 / 0); }
   }
 }
 
@@ -68,8 +69,8 @@
     font-optical-sizing: auto;
     min-height: 100dvh;
     background:
-      radial-gradient(1100px 560px at 90% -10%, var(--color-linen), transparent 65%),
-      radial-gradient(900px 600px at -10% 110%, var(--color-powder-petal), transparent 60%),
+      radial-gradient(1100px 560px at 90% -10%, var(--color-ghost-white), transparent 65%),
+      radial-gradient(900px 600px at -10% 110%, var(--color-alabaster-grey), transparent 60%),
       var(--color-bg);
     background-attachment: fixed;
     overscroll-behavior-y: none;
@@ -124,7 +125,7 @@
   background: var(--color-card);
   border: 1px solid var(--color-line);
   border-radius: 20px;
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 12px 32px -20px rgb(52 37 31 / 0.25);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 12px 32px -20px rgb(28 28 28 / 0.18);
 }
 
 @utility outline-text {

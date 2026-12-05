@@ -3,8 +3,8 @@ import type { TeamScore } from "@/lib/scoring";
 export const SEGMENTS = [
   { key: "attendance", label: "Attendance", color: "var(--color-sage)" },
   { key: "pitch", label: "Pitch", color: "var(--color-accent)" },
-  { key: "gifting", label: "Gifting", color: "var(--color-mauve)" },
-  { key: "bonus", label: "Bonus", color: "var(--color-fg)" },
+  { key: "gifting", label: "Gifting", color: "var(--color-iris)" },
+  { key: "bonus", label: "Bonus", color: "var(--color-dim)" },
 ] as const;
 
 /** Stacked bar of where a team's points came from, scaled to the leader. */

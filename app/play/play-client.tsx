@@ -7,7 +7,7 @@ import { post, usePoll } from "@/components/use-poll";
 import { CATEGORIES, CATEGORY_META, RATING_MAX, type Category, type TeamScore } from "@/lib/scoring";
 import type { PlayPayload } from "@/lib/views";
 
-const CAT_COLOR: Record<Category, string> = { pitch: "var(--color-accent)", gifting: "var(--color-mauve)" };
+const CAT_COLOR: Record<Category, string> = { pitch: "var(--color-accent)", gifting: "var(--color-iris)" };
 
 export function PlayClient({ initial }: { initial: PlayPayload }) {
   const { data, setData, error, refresh } = usePoll<PlayPayload>("/api/me", initial, 5000);
@@ -63,7 +63,7 @@ export function PlayClient({ initial }: { initial: PlayPayload }) {
       <TopBar who={{ name: me.name }} logoutUrl="/api/logout" />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 pb-32 sm:px-6 sm:pt-10 sm:pb-24">
         {error && (
-          <p className="mb-4 rounded-xl border border-accent/30 bg-accent/10 px-4 py-2 text-sm text-danger">{error}</p>
+          <p className="mb-4 rounded-xl border border-danger/30 bg-danger/10 px-4 py-2 text-sm text-danger">{error}</p>
         )}
 
         <section className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
@@ -97,7 +97,13 @@ export function PlayClient({ initial }: { initial: PlayPayload }) {
                   >
                     <span
                       className={`size-1.5 rounded-full ${isOpen(c) ? "animate-pulse-dot" : ""}`}
-                      style={{ background: isOpen(c) ? CAT_COLOR[c] : "var(--color-dim)" }}
+                      style={{
+                        background: !isOpen(c)
+                          ? "var(--color-dim)"
+                          : tab === c
+                            ? "var(--color-on-accent)" // stays visible on the dark selected tab
+                            : CAT_COLOR[c],
+                      }}
                     />
                     {CATEGORY_META[c].label}
                   </button>
@@ -190,8 +196,8 @@ function TeamCard({ team, meId, onRenamed }: { team: TeamScore; meId: string; on
   const stats = [
     { label: "Attendance", value: team.attendance, sub: `${team.members.filter((m) => m.present).length}/2 checked in`, color: "var(--color-sage)" },
     { label: "Pitch", value: team.pitch, sub: team.pitchVotes ? `★ ${team.pitchAvg!.toFixed(1)} · ${team.pitchVotes} pairs` : "Not rated yet", color: "var(--color-accent)" },
-    { label: "Gifting", value: team.gifting, sub: team.giftingVotes ? `★ ${team.giftingAvg!.toFixed(1)} · ${team.giftingVotes} pairs` : "Not rated yet", color: "var(--color-mauve)" },
-    { label: "Bonus", value: team.bonus, sub: "From the host", color: "var(--color-fg)" },
+    { label: "Gifting", value: team.gifting, sub: team.giftingVotes ? `★ ${team.giftingAvg!.toFixed(1)} · ${team.giftingVotes} pairs` : "Not rated yet", color: "var(--color-iris)" },
+    { label: "Bonus", value: team.bonus, sub: "From the host", color: "var(--color-dim)" },
   ];
 
   return (
@@ -271,7 +277,7 @@ function RankCard({ team, teams }: { team: TeamScore; teams: TeamScore[] }) {
 
   return (
     <div className="panel relative flex flex-col overflow-hidden p-5 sm:p-8">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-accent/10 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-tint/50 to-transparent" />
       <div className="flex items-center justify-between">
         <p className="eyebrow">Standing</p>
         <Link href="/leaderboard" className="text-xs text-mute underline-offset-4 hover:text-fg hover:underline">

@@ -30,7 +30,7 @@ export default async function Home() {
       n: "03",
       title: "Gift",
       body: `Exchange gifts. The room rates them 1–${RATING_MAX}, too.`,
-      color: "bg-mauve",
+      color: "bg-iris",
     },
   ];
 
