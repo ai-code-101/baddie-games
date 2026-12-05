@@ -15,16 +15,23 @@ export function AdminLogin() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const res = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
+    let res: Response;
+    try {
+      res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+    } catch {
+      setError("Can't reach the app server. Is it still running?");
+      setBusy(false);
+      return;
+    }
     if (res.ok) {
       router.refresh();
     } else {
       const body = await res.json().catch(() => ({}));
-      setError(body.error || "Couldn't sign in");
+      setError(body.error || `Couldn't sign in (server error ${res.status})`);
       setBusy(false);
     }
   }

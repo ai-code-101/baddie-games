@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { ConfigError } from "./http";
 import { PEOPLE_BY_ID, type Person } from "./roster";
 
 const PLAYER_COOKIE = "bg_player";
@@ -9,7 +10,11 @@ const MAX_AGE = 60 * 60 * 24 * 7; // a week covers the event and any follow-up
 
 function secret() {
   const s = process.env.SESSION_SECRET || process.env.MONGODB_URI;
-  if (!s) throw new Error("SESSION_SECRET is not set. Add it to .env");
+  if (!s) {
+    throw new ConfigError(
+      "Server setup problem: SESSION_SECRET is missing. The app isn't reading .env. Put .env in the project folder and restart the server.",
+    );
+  }
   return createHash("sha256").update(`buddy-games:${s}`).digest();
 }
 

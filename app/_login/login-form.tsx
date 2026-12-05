@@ -56,11 +56,17 @@ export function LoginForm({ people }: { people: P[] }) {
         body: JSON.stringify({ id: picked.id, buddy }),
       });
       const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error || "Couldn't sign you in");
+      if (!res.ok) throw new Error(body.error || `Couldn't sign you in (server error ${res.status}). Check the terminal running the app.`);
       router.replace("/play");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't sign you in");
+      setError(
+        err instanceof TypeError
+          ? "Can't reach the app server. Is it still running?"
+          : err instanceof Error
+            ? err.message
+            : "Couldn't sign you in",
+      );
       setBusy(false);
     }
   }

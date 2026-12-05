@@ -1,8 +1,8 @@
 import { PEOPLE_BY_ID, matchesBuddy } from "@/lib/roster";
 import { startPlayerSession } from "@/lib/session";
-import { body, fail, json } from "@/lib/http";
+import { body, fail, json, safe } from "@/lib/http";
 
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const { id, buddy } = await body<{ id: string; buddy: string }>(req);
   const person = typeof id === "string" ? PEOPLE_BY_ID.get(id) : undefined;
   if (!person) return fail("Pick your name from the list.");
@@ -12,4 +12,4 @@ export async function POST(req: Request) {
   }
   await startPlayerSession(person.id);
   return json({ ok: true });
-}
+});
