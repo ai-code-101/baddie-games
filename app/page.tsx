@@ -67,7 +67,7 @@ export default async function Home() {
           </p>
         </div>
 
-        <div className="animate-rise [animation-delay:160ms] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+        <div className="relative z-10 animate-rise [animation-delay:160ms] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
           <LoginForm people={people} />
         </div>
 

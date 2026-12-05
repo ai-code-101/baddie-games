@@ -18,13 +18,12 @@ In MongoDB Atlas, make sure **Network Access** allows the machine or host runnin
 
 | Route          | Who            | What                                                                 |
 | -------------- | -------------- | -------------------------------------------------------------------- |
-| `/`            | Everyone       | Sign in: pick your name, then type your **buddy’s name** as password |
+| `/`            | Everyone       | Sign in: pick your name, then pick your **buddy** from the list      |
 | `/play`        | Signed-in buddy| Your pair’s score and rank, name your team, rate other pairs        |
 | `/leaderboard` | Public         | Live standings (refreshes every few seconds), good for the projector |
 | `/admin`       | Host           | Check people in, open/close voting rounds, give bonus points         |
 
-The buddy-name password ignores case, punctuation, word order, titles (Dr, DJ) and middle names,
-but needs at least two of the buddy’s names.
+Signing in works only if the buddy you pick is the person you were paired with on the buddy list.
 
 ## Scoring
 
