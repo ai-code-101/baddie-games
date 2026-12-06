@@ -4,7 +4,7 @@ import { DbDown } from "@/components/db-down";
 import { AdminConsole } from "./admin-console";
 import { AdminLogin } from "./admin-login";
 
-export const metadata = { title: "Host console · Buddy Games" };
+export const metadata = { title: "Host console · The Buddy Games" };
 
 export default async function AdminPage() {
   if (!(await isAdmin())) return <AdminLogin />;

@@ -1,4 +1,4 @@
-# Buddy Games · BNI Achievers
+# The Buddy Games · BNI Achievers
 
 Scoreboard web app for the BNI Achievers buddy meet-up (Oct ’26 – Mar ’27 buddy list).
 The 25 buddy pairs from the list are the 25 teams.
@@ -48,3 +48,11 @@ Constants live in `lib/scoring.ts`; the roster lives in `lib/roster.ts`.
 - `lib/session.ts`: signed cookie sessions for players and the host
 - `app/api/*`: JSON endpoints used by the pages
 - `app/play`, `app/leaderboard`, `app/admin`: the three screens
+
+## Look and type
+
+- Colours follow BNI: red `#CF2030`, black and white. Tokens live at the top of `app/globals.css`.
+- Headings ask for **Bank Gothic Medium**. It’s a licensed font, so it isn’t bundled: a device that has it
+  installed uses it, and every other device falls back to Michroma, the closest free match.
+  If you hold a web licence, put the file at `public/fonts/BankGothic-Medium.woff2` and add
+  `url("/fonts/BankGothic-Medium.woff2") format("woff2")` to the `@font-face` `src` in `app/globals.css`.

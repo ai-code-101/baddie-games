@@ -60,11 +60,11 @@ export function LoginForm({ people }: { people: P[] }) {
     <form onSubmit={submit} className="panel relative p-6 sm:p-8" noValidate>
       {/* Only the glow is clipped, so the name lists can extend past the card. */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]" aria-hidden>
-        <div className="absolute -top-24 -right-24 size-64 rounded-full bg-tint/70 blur-3xl" />
+        <div className="absolute -top-24 -right-24 size-64 rounded-full bg-accent/10 blur-3xl" />
       </div>
       <p className="eyebrow">Player sign-in</p>
-      <h2 className="mt-2 font-display text-4xl font-extrabold tracking-wide uppercase">Enter the games</h2>
-      <p className="mt-2 text-sm text-mute">No accounts, no emails. Pick yourself, then pick your buddy.</p>
+      <h2 className="mt-2 font-display text-2xl uppercase sm:text-[1.7rem]">Enter the games</h2>
+      <p className="mt-2 text-sm text-mute">No accounts, no emails, no passwords.</p>
 
       <div className="mt-8 space-y-5">
         <NamePicker
@@ -110,7 +110,7 @@ export function LoginForm({ people }: { people: P[] }) {
       <button
         type="submit"
         disabled={busy}
-        className="group relative mt-1 flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-accent font-display text-xl font-extrabold tracking-wider text-on-accent uppercase transition-transform active:scale-[0.99] disabled:opacity-70"
+        className="group relative mt-1 flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-accent font-display text-base text-on-accent uppercase transition-transform active:scale-[0.99] disabled:opacity-70"
       >
         <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
         {busy ? "Unlocking…" : "Let me in"}

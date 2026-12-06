@@ -31,7 +31,7 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
 
   return (
     <>
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b-2 border-accent bg-bni-black/95 text-bni-white backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Wordmark href={who ? "/play" : "/"} />
         {nav && (
@@ -43,7 +43,7 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
                 key={l.href}
                 href={l.href}
                 className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-                  active ? "bg-fg text-on-accent" : "text-mute hover:bg-raised hover:text-fg"
+                  active ? "bg-accent text-on-accent" : "text-white/65 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {l.label}
@@ -52,17 +52,17 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
           })}
         </nav>
         )}
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           {who ? (
             <>
-              <span className="hidden items-center gap-2 rounded-full border border-line py-1 pr-3 pl-1 text-sm sm:inline-flex">
-                <Initials name={who.name} />
+              <span className="hidden items-center gap-2 rounded-full border border-white/15 py-1 pr-3 pl-1 text-sm sm:inline-flex">
+                <Initials name={who.name} hot />
                 <span className="max-w-40 truncate">{who.label ?? who.name}</span>
               </span>
               <button
                 onClick={logout}
                 disabled={busy}
-                className="rounded-full px-3 py-1.5 text-sm text-mute transition-colors hover:bg-raised hover:text-fg disabled:opacity-50"
+                className="shrink-0 rounded-full px-3 py-1.5 text-sm text-white/65 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
               >
                 Sign out
               </button>
@@ -70,7 +70,7 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
           ) : (
             <Link
               href={path === "/leaderboard" ? "/" : "/leaderboard"}
-              className="rounded-full border border-line-strong px-4 py-1.5 text-sm transition-colors hover:border-fg"
+              className="shrink-0 rounded-full border border-white/25 px-4 py-1.5 text-sm transition-colors hover:border-white"
             >
               {path === "/leaderboard" ? "Sign in" : "Leaderboard"}
             </Link>
@@ -82,7 +82,7 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
       // Phones: primary nav sits at the bottom, within thumb reach.
       <nav
         aria-label="Primary"
-        className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/90 backdrop-blur-xl sm:hidden"
+        className="pb-safe fixed inset-x-0 bottom-0 z-40 bg-bni-black/95 text-bni-white backdrop-blur-xl sm:hidden"
       >
         <div className="flex h-16">
           {LINKS.map((l) => {
@@ -93,7 +93,7 @@ export function TopBar({ who, logoutUrl, nav = true }: Props) {
                 href={l.href}
                 aria-current={active ? "page" : undefined}
                 className={`relative flex flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium tracking-wide ${
-                  active ? "text-accent" : "text-mute"
+                  active ? "text-white" : "text-white/55"
                 }`}
               >
                 {active && <span className="absolute top-0 h-0.5 w-10 rounded-full bg-accent" />}

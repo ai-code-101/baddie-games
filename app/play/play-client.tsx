@@ -7,7 +7,7 @@ import { post, usePoll } from "@/components/use-poll";
 import { CATEGORIES, CATEGORY_META, RATING_MAX, type Category, type TeamScore } from "@/lib/scoring";
 import type { PlayPayload } from "@/lib/views";
 
-const CAT_COLOR: Record<Category, string> = { pitch: "var(--color-accent)", gifting: "var(--color-iris)" };
+const CAT_COLOR: Record<Category, string> = { pitch: "var(--color-pitch)", gifting: "var(--color-gift)" };
 
 export function PlayClient({ initial }: { initial: PlayPayload }) {
   const { data, setData, error, refresh } = usePoll<PlayPayload>("/api/me", initial, 5000);
@@ -73,12 +73,12 @@ export function PlayClient({ initial }: { initial: PlayPayload }) {
 
         <section className="mt-12 sm:mt-14" aria-labelledby="rate-h">
           <p className="eyebrow">Your pair’s ballot</p>
-          <h2 id="rate-h" className="mt-1 font-display text-5xl font-black tracking-wide uppercase sm:text-6xl">
+          <h2 id="rate-h" className="mt-1 font-display text-3xl uppercase sm:text-5xl">
             Rate the room
           </h2>
           <p className="mt-2 max-w-xl text-sm text-mute">
             You and {me.buddyName.split(" ")[0]} share one ballot. Either of you can rate, and the latest rating counts.
-            You can change it until the host closes the round.
+            Tap a score to rate a pair, tap it again to clear it. You can change it until the host closes the round.
           </p>
 
           {/* Stays pinned while scrolling the list, so switching rounds is always one tap away. */}
@@ -194,15 +194,15 @@ function TeamCard({ team, meId, onRenamed }: { team: TeamScore; meId: string; on
   }
 
   const stats = [
-    { label: "Attendance", value: team.attendance, sub: `${team.members.filter((m) => m.present).length}/2 checked in`, color: "var(--color-sage)" },
-    { label: "Pitch", value: team.pitch, sub: team.pitchVotes ? `★ ${team.pitchAvg!.toFixed(1)} · ${team.pitchVotes} pairs` : "Not rated yet", color: "var(--color-accent)" },
-    { label: "Gifting", value: team.gifting, sub: team.giftingVotes ? `★ ${team.giftingAvg!.toFixed(1)} · ${team.giftingVotes} pairs` : "Not rated yet", color: "var(--color-iris)" },
+    { label: "Attendance", value: team.attendance, sub: `${team.members.filter((m) => m.present).length}/2 checked in`, color: "var(--color-attend)" },
+    { label: "Pitch", value: team.pitch, sub: team.pitchVotes ? `★ ${team.pitchAvg!.toFixed(1)} · ${team.pitchVotes} pairs` : "Not rated yet", color: "var(--color-pitch)" },
+    { label: "Gifting", value: team.gifting, sub: team.giftingVotes ? `★ ${team.giftingAvg!.toFixed(1)} · ${team.giftingVotes} pairs` : "Not rated yet", color: "var(--color-gift)" },
     { label: "Bonus", value: team.bonus, sub: "From the host", color: "var(--color-dim)" },
   ];
 
   return (
     <div className="panel relative overflow-hidden p-5 sm:p-8">
-      <span aria-hidden className="pointer-events-none absolute top-5 right-6 font-display text-[9rem] leading-[0.75] font-black text-fg/[0.04] select-none sm:text-[12rem]">
+      <span aria-hidden className="pointer-events-none absolute top-5 right-6 font-display text-[7rem] leading-[0.75] text-fg/[0.04] select-none sm:text-[10rem]">
         {String(team.number).padStart(2, "0")}
       </span>
       <p className="eyebrow">Pair {String(team.number).padStart(2, "0")} · your team</p>
@@ -215,7 +215,7 @@ function TeamCard({ team, meId, onRenamed }: { team: TeamScore; meId: string; on
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={`${team.members[0].short} & ${team.members[1].short}`}
-            className="h-12 min-w-0 flex-1 rounded-xl border border-accent bg-field px-4 font-display text-2xl font-bold tracking-wide uppercase focus:outline-none"
+            className="h-12 min-w-0 flex-1 rounded-xl border border-accent bg-field px-4 font-display text-lg uppercase focus:outline-none"
           />
           <button disabled={busy} className="h-12 rounded-xl bg-accent px-5 text-sm font-semibold text-on-accent disabled:opacity-60">
             Save
@@ -227,7 +227,7 @@ function TeamCard({ team, meId, onRenamed }: { team: TeamScore; meId: string; on
         </form>
       ) : (
         <div className="mt-2 flex flex-col items-start gap-3 sm:flex-row">
-          <h1 className="font-display text-[2.75rem] leading-[0.9] font-black tracking-wide break-words uppercase sm:text-7xl">{team.name}</h1>
+          <h1 className="font-display text-[1.75rem] leading-[1.05] break-words uppercase sm:text-5xl">{team.name}</h1>
           <button
             onClick={() => {
               setName(team.customName ? team.name : "");
@@ -247,7 +247,7 @@ function TeamCard({ team, meId, onRenamed }: { team: TeamScore; meId: string; on
             {m.name}
             {m.id === meId && <span className="text-xs text-dim">(you)</span>}
             <span
-              className={`ml-1 size-2 rounded-full ${m.present ? "bg-sage" : "bg-tint ring-1 ring-line-strong"}`}
+              className={`ml-1 size-2 rounded-full ${m.present ? "bg-accent" : "bg-tint ring-1 ring-line-strong"}`}
               title={m.present ? "Checked in" : "Not checked in yet"}
             />
           </span>
@@ -261,7 +261,7 @@ function TeamCard({ team, meId, onRenamed }: { team: TeamScore; meId: string; on
               <span className="size-1.5 rounded-full" style={{ background: s.color }} />
               {s.label}
             </dt>
-            <dd className="mt-1.5 font-display text-3xl font-bold tabular sm:mt-2 sm:text-4xl">{s.value}</dd>
+            <dd className="mt-1.5 font-display text-2xl tabular sm:mt-2 sm:text-3xl">{s.value}</dd>
             <dd className="mt-0.5 truncate font-mono text-[0.6875rem] text-dim">{s.sub}</dd>
           </div>
         ))}
@@ -273,7 +273,7 @@ function TeamCard({ team, meId, onRenamed }: { team: TeamScore; meId: string; on
 function RankCard({ team, teams }: { team: TeamScore; teams: TeamScore[] }) {
   const ahead = teams.filter((t) => t.total > team.total).at(-1);
   const behind = teams.find((t) => t.total < team.total);
-  const medal = team.rank === 1 ? "text-gold" : team.rank === 2 ? "text-silver" : team.rank === 3 ? "text-bronze" : "text-fg";
+  const medal = team.rank === 1 ? "text-first" : team.rank === 2 ? "text-second" : team.rank === 3 ? "text-third" : "text-fg";
 
   return (
     <div className="panel relative flex flex-col overflow-hidden p-5 sm:p-8">
@@ -286,14 +286,14 @@ function RankCard({ team, teams }: { team: TeamScore; teams: TeamScore[] }) {
       </div>
       <div className="mt-2 flex items-end justify-between gap-4 lg:flex-col lg:items-start lg:justify-start">
         <div className="flex items-end gap-3">
-          <span className={`font-display text-[5.5rem] leading-[0.8] font-black tabular sm:text-[7.5rem] ${medal}`}>
+          <span className={`font-display text-[4rem] leading-[0.8] tabular sm:text-[5.5rem] ${medal}`}>
             <span className="align-top text-4xl text-dim sm:text-5xl">#</span>
             {team.rank}
           </span>
           <span className="pb-2 font-mono text-sm text-dim sm:pb-3">of {teams.length}</span>
         </div>
         <div className="flex items-baseline gap-2 pb-1 lg:mt-6 lg:pb-0">
-          <span className="font-display text-4xl font-bold tabular sm:text-5xl">{team.total}</span>
+          <span className="font-display text-3xl tabular sm:text-4xl">{team.total}</span>
           <span className="text-sm text-mute">points</span>
         </div>
       </div>
@@ -306,7 +306,7 @@ function RankCard({ team, teams }: { team: TeamScore; teams: TeamScore[] }) {
           </>
         ) : behind ? (
           <>
-            Leading the room by <span className="text-gold">{team.total - behind.total} pts</span>. Hold on to it.
+            Leading the room by <span className="text-accent">{team.total - behind.total} pts</span>. Hold on to it.
           </>
         ) : (
           "Level with everyone. Anything can happen."
@@ -341,11 +341,11 @@ function RateCard({
       }`}
     >
       <div className="flex items-start gap-3">
-        <span className="font-display text-3xl leading-none font-black text-dim tabular">
+        <span className="font-display text-xl leading-none text-dim tabular">
           {String(team.number).padStart(2, "0")}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-xl leading-tight font-bold tracking-wide uppercase">{team.name}</p>
+          <p className="truncate font-display text-[0.95rem] leading-tight uppercase">{team.name}</p>
           <p className="truncate text-xs text-mute">{team.members.map((m) => m.name).join(" · ")}</p>
         </div>
         {value && (
@@ -370,7 +370,7 @@ function RateCard({
                 setHover(null);
                 onRate(value?.rating === n ? null : n);
               }}
-              className="h-12 flex-1 rounded-lg border font-display text-lg font-bold sm:h-11 transition-all duration-150 enabled:active:scale-95 disabled:cursor-not-allowed"
+              className="h-12 flex-1 rounded-lg border font-display text-base sm:h-11 transition-all duration-150 enabled:active:scale-95 disabled:cursor-not-allowed"
               style={
                 on
                   ? { background: color, borderColor: color, color: "var(--color-on-accent)" }
@@ -386,10 +386,7 @@ function RateCard({
         {shown ? (
           <>
             <span style={{ color }}>{scale[shown - 1]}</span>
-            {hover === null && value && <span className="text-dim"> · tap again to clear</span>}
           </>
-        ) : open ? (
-          <span className="text-dim">Not rated yet</span>
         ) : null}
       </p>
     </li>

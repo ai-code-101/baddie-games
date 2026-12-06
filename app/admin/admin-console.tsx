@@ -31,12 +31,12 @@ export function AdminConsole({ initial }: { initial: AdminPayload }) {
       <TopBar who={{ name: "Host Admin", label: "Host" }} logoutUrl="/api/admin/logout" nav={false} />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-24 sm:px-6">
         <p className="eyebrow">Host console</p>
-        <h1 className="mt-1 font-display text-5xl font-black tracking-wide uppercase sm:text-6xl">Run the night</h1>
+        <h1 className="mt-1 font-display text-3xl uppercase sm:text-5xl">Run the night</h1>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Kpi label="Checked in" value={`${checkedIn}`} sub={`/ ${people}`} pct={checkedIn / people} color="var(--color-sage)" />
+          <Kpi label="Checked in" value={`${checkedIn}`} sub={`/ ${people}`} pct={checkedIn / people} color="var(--color-attend)" />
           <Kpi label="Pitch ratings" value={`${data.ballotsCast.pitch}`} sub={data.settings.pitchOpen ? "open" : "closed"} color="var(--color-accent)" />
-          <Kpi label="Gift ratings" value={`${data.ballotsCast.gifting}`} sub={data.settings.giftingOpen ? "open" : "closed"} color="var(--color-iris)" />
+          <Kpi label="Gift ratings" value={`${data.ballotsCast.gifting}`} sub={data.settings.giftingOpen ? "open" : "closed"} color="var(--color-gift)" />
           <Kpi label="Leader" value={data.teams[0]?.total ? data.teams[0].name : "—"} sub={data.teams[0]?.total ? `${data.teams[0].total} pts` : ""} small />
         </div>
 
@@ -79,7 +79,7 @@ function Kpi({ label, value, sub, pct, color, small }: { label: string; value: s
         {color && <span className="size-1.5 rounded-full" style={{ background: color }} />}
         {label}
       </p>
-      <p className={`mt-2 truncate font-display font-bold tabular ${small ? "text-2xl uppercase" : "text-4xl"}`}>
+      <p className={`mt-2 truncate font-display tabular ${small ? "text-lg uppercase" : "text-3xl"}`}>
         {value}
         {sub && <span className="ml-1.5 font-mono text-xs font-normal text-dim normal-case">{sub}</span>}
       </p>
@@ -151,8 +151,8 @@ function CheckIn({ data, setData, refresh, say }: Sub & { setData: React.Dispatc
         {shown.map((t) => (
           <li key={t.id} className="panel p-3">
             <div className="flex items-baseline gap-2 px-1 pb-2">
-              <span className="font-display text-lg font-black text-dim tabular">{String(t.number).padStart(2, "0")}</span>
-              <span className="truncate font-display text-lg font-bold tracking-wide uppercase">{t.name}</span>
+              <span className="font-display text-sm text-dim tabular">{String(t.number).padStart(2, "0")}</span>
+              <span className="truncate font-display text-sm uppercase">{t.name}</span>
               <span className="ml-auto font-mono text-xs text-dim">{t.attendance} pts</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -162,12 +162,12 @@ function CheckIn({ data, setData, refresh, say }: Sub & { setData: React.Dispatc
                   onClick={() => toggle(m.id, !m.present)}
                   aria-pressed={m.present}
                   className={`flex min-h-14 items-center gap-2.5 rounded-xl border px-3 text-left text-sm transition-all active:scale-[0.98] ${
-                    m.present ? "border-sage/50 bg-sage/10 text-fg" : "border-line bg-field text-mute hover:border-line-strong"
+                    m.present ? "border-fg/40 bg-fg/[0.06] text-fg" : "border-line bg-field text-mute hover:border-line-strong"
                   }`}
                 >
                   <span
                     className={`grid size-6 shrink-0 place-items-center rounded-full border transition-colors ${
-                      m.present ? "border-sage bg-sage text-on-accent" : "border-line-strong"
+                      m.present ? "border-accent bg-accent text-on-accent" : "border-line-strong"
                     }`}
                   >
                     {m.present && (
@@ -191,7 +191,7 @@ function CheckIn({ data, setData, refresh, say }: Sub & { setData: React.Dispatc
 function Voting({ data, refresh, say }: Sub) {
   const [busy, setBusy] = useState<Category | null>(null);
   const open = (c: Category) => (c === "pitch" ? data.settings.pitchOpen : data.settings.giftingOpen);
-  const colors: Record<Category, string> = { pitch: "var(--color-accent)", gifting: "var(--color-iris)" };
+  const colors: Record<Category, string> = { pitch: "var(--color-pitch)", gifting: "var(--color-gift)" };
 
   async function toggle(c: Category) {
     setBusy(c);
@@ -218,7 +218,7 @@ function Voting({ data, refresh, say }: Sub) {
             <div className="flex items-start gap-4 p-5">
               <div className="flex-1">
                 <p className="eyebrow">Round</p>
-                <h2 className="font-display text-3xl font-extrabold tracking-wide uppercase">{CATEGORY_META[c].label}</h2>
+                <h2 className="font-display text-xl uppercase sm:text-2xl">{CATEGORY_META[c].label}</h2>
                 <p className="mt-1 text-sm text-mute">
                   {on ? "Pairs can rate right now." : "Closed. Pairs can see the round but can't rate."}{" "}
                   {data.ballotsCast[c]} ratings in.
@@ -302,7 +302,7 @@ function Bonus({ data, refresh, say }: Sub) {
     <div className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
       <form onSubmit={give} className="panel h-fit p-5">
         <p className="eyebrow">Award or deduct</p>
-        <h2 className="font-display text-3xl font-extrabold tracking-wide uppercase">Host’s call</h2>
+        <h2 className="font-display text-xl uppercase sm:text-2xl">Host’s call</h2>
         <label className="mt-5 block text-sm">
           Pair
           <select
@@ -355,7 +355,7 @@ function Bonus({ data, refresh, say }: Sub) {
         </label>
         <button
           disabled={busy || !teamId || !points}
-          className="mt-5 h-12 w-full rounded-xl bg-accent font-display text-lg font-extrabold tracking-wider text-on-accent uppercase disabled:opacity-50"
+          className="mt-5 h-12 w-full rounded-xl bg-accent font-display text-sm text-on-accent uppercase disabled:opacity-50"
         >
           {points < 0 ? `Deduct ${-points}` : `Award ${points || ""}`}
         </button>
@@ -369,7 +369,7 @@ function Bonus({ data, refresh, say }: Sub) {
           <ul className="mt-3 divide-y divide-line border-t border-line">
             {data.bonuses.map((b) => (
               <li key={b.id} className="flex items-center gap-3 px-5 py-3 text-sm">
-                <span className={`w-14 font-display text-2xl font-bold tabular ${b.points > 0 ? "text-sage" : "text-danger"}`}>
+                <span className={`w-16 font-display text-base tabular ${b.points > 0 ? "text-fg" : "text-danger"}`}>
                   {b.points > 0 ? "+" : ""}
                   {b.points}
                 </span>

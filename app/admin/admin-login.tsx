@@ -37,11 +37,11 @@ export function AdminLogin() {
   }
 
   return (
-    <main className="grid min-h-dvh place-items-center px-5">
-      <form onSubmit={submit} className="panel w-full max-w-sm p-7 animate-rise">
+    <main className="grid min-h-dvh place-items-center px-4">
+      <form onSubmit={submit} className="panel w-full max-w-sm p-5 animate-rise sm:p-7">
         <Wordmark />
         <p className="eyebrow mt-8">Host console</p>
-        <h1 className="mt-1 font-display text-4xl font-extrabold tracking-wide uppercase">Backstage</h1>
+        <h1 className="mt-1 font-display text-2xl uppercase sm:text-3xl">Backstage</h1>
         <label className="mt-6 block text-sm">
           Username
           <input
@@ -67,7 +67,7 @@ export function AdminLogin() {
         </p>
         <button
           disabled={busy}
-          className="mt-1 h-12 w-full rounded-xl bg-fg font-display text-lg font-extrabold tracking-wider text-on-accent uppercase disabled:opacity-60"
+          className="mt-1 h-12 w-full rounded-xl bg-accent font-display text-sm text-on-accent uppercase disabled:opacity-60"
         >
           {busy ? "Checking…" : "Enter"}
         </button>

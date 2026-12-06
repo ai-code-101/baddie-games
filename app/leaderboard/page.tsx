@@ -3,7 +3,7 @@ import { boardPayload } from "@/lib/views";
 import { DbDown } from "@/components/db-down";
 import { LiveBoard } from "./live-board";
 
-export const metadata = { title: "Leaderboard · Buddy Games" };
+export const metadata = { title: "Leaderboard · The Buddy Games" };
 
 export default async function LeaderboardPage() {
   const me = await getPlayer();

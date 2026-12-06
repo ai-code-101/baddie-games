@@ -18,47 +18,54 @@ export default async function Home() {
       n: "01",
       title: "Show up",
       body: `${ATTENDANCE_POINTS_PER_BUDDY} points for every buddy the host checks in at the door.`,
-      color: "bg-sage",
+      color: "bg-attend",
     },
     {
       n: "02",
       title: "Pitch",
       body: `Present your buddy's business. Every other pair rates it 1–${RATING_MAX}.`,
-      color: "bg-accent",
+      color: "bg-pitch",
     },
     {
       n: "03",
       title: "Gift",
       body: `Exchange gifts. The room rates them 1–${RATING_MAX}, too.`,
-      color: "bg-iris",
+      color: "bg-gift",
     },
   ];
 
   return (
     <main className="relative flex min-h-dvh flex-col overflow-hidden">
-      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 pt-6 sm:px-8">
-        <Wordmark />
-        <Link
-          href="/leaderboard"
-          className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm transition-colors hover:border-fg"
-        >
-          <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
-          Live leaderboard
-        </Link>
+      {/* The headline already says the name, so the bar carries the chapter instead. */}
+      <header className="border-b-2 border-accent bg-bni-black text-bni-white">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+          <Wordmark
+            label={<span className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase">BNI Achievers</span>}
+          />
+          <Link
+            href="/leaderboard"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm transition-colors hover:border-white"
+          >
+            <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
+            Live leaderboard
+          </Link>
+        </div>
       </header>
 
       {/* Phones: headline, then sign-in, then how scoring works. Desktop: two columns. */}
       <section className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-5 pt-8 pb-10 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-x-16 lg:gap-y-10 lg:py-14">
         <div className="animate-rise lg:col-start-1 lg:self-end">
-          <p className="eyebrow">BNI Achievers · Buddy meet-up<span className="hidden sm:inline"> · Oct ’26 – Mar ’27</span></p>
-          <h1 className="mt-5 font-display leading-[0.82] font-black tracking-[-0.01em] uppercase">
-            <span className="block text-[clamp(4.5rem,13vw,10.5rem)]">Buddy</span>
-            <span className="relative block text-[clamp(4.5rem,13vw,10.5rem)]">
-              <span className="outline-text">Games</span>
-              <span className="absolute top-[0.18em] -right-1 hidden rotate-[8deg] rounded-full bg-fg px-3 py-1 font-mono text-[0.7rem] font-bold tracking-wider text-on-accent shadow-lg sm:inline-block lg:right-6">
+          <p className="eyebrow">Buddy meet-up · Oct ’26 – Mar ’27</p>
+          <h1 className="mt-5 font-display leading-[0.95] uppercase">
+            <span className="flex items-center gap-3 text-[clamp(1rem,4vw,1.75rem)] text-mute">
+              The
+              <span className="h-[3px] w-10 bg-accent sm:w-16" aria-hidden />
+              <span className="hidden -rotate-2 rounded-full bg-bni-black px-3 py-1 font-mono text-[0.7rem] font-bold tracking-wider text-bni-white shadow-lg sm:inline-block">
                 {ROSTER.length} PAIRS · {PEOPLE.length} ACHIEVERS
               </span>
             </span>
+            <span className="mt-2 block text-[clamp(3rem,15.5vw,6.75rem)]">Buddy</span>
+            <span className="block text-[clamp(3rem,15.5vw,6.75rem)] text-accent">Games</span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-mute sm:mt-7 sm:text-lg">
             Months of learning each other’s businesses come down to one night.{" "}
@@ -83,7 +90,7 @@ export default async function Home() {
                   <span className="font-mono text-xs text-dim">{s.n}</span>
                   <span className={`size-2 rounded-full ${s.color}`} />
                 </div>
-                <p className="mt-3 font-display text-2xl font-bold tracking-wide uppercase sm:mt-6">{s.title}</p>
+                <p className="mt-3 font-display text-lg uppercase sm:mt-6">{s.title}</p>
                 <p className="mt-1 text-sm leading-snug text-mute">{s.body}</p>
               </li>
             ))}
@@ -97,7 +104,7 @@ export default async function Home() {
 
       <Marquee
         items={pairs}
-        className="border-y border-line bg-card/60 py-3 font-display text-lg font-semibold tracking-wider text-mute uppercase"
+        className="bg-bni-black py-3.5 font-display text-sm text-white/80 uppercase"
       />
     </main>
   );

@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/big-shoulders-display";
+import "@fontsource/michroma";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Buddy Games · BNI Achievers",
+  title: "The Buddy Games · BNI Achievers",
   description: "Check in, pitch, gift and climb the board. The BNI Achievers buddy meet-up scoreboard.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ecebe4",
+  themeColor: "#111111",
   viewportFit: "cover",
 };
 

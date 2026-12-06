@@ -8,7 +8,7 @@ import { usePoll } from "@/components/use-poll";
 import type { TeamScore } from "@/lib/scoring";
 import type { BoardPayload } from "@/lib/views";
 
-const MEDAL = ["var(--color-gold)", "var(--color-silver)", "var(--color-bronze)"];
+const MEDAL = ["var(--color-first)", "var(--color-second)", "var(--color-third)"];
 
 export function LiveBoard({ initial, me }: { initial: BoardPayload; me: { name: string; teamId: string } | null }) {
   const { data, error } = usePoll<BoardPayload>("/api/leaderboard", initial, 4000);
@@ -50,8 +50,8 @@ export function LiveBoard({ initial, me }: { initial: BoardPayload; me: { name: 
               <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
               Live · <Clock at={data.at} />
             </p>
-            <h1 className="mt-3 font-display text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.85] font-black tracking-wide uppercase">
-              The <span className="outline-text">Standings</span>
+            <h1 className="mt-3 font-display text-[clamp(2.1rem,8vw,4.75rem)] leading-[0.95] uppercase">
+              The <span className="text-accent">Standings</span>
             </h1>
           </div>
           <div className="flex w-full justify-between gap-4 sm:w-auto sm:justify-start sm:gap-10">
@@ -93,16 +93,16 @@ export function LiveBoard({ initial, me }: { initial: BoardPayload; me: { name: 
                   layoutId={t.id}
                   key={t.id}
                   transition={{ type: "spring", stiffness: 380, damping: 36 }}
-                  className={`grid grid-cols-[3rem_1fr_auto] items-center gap-3 border-b border-line py-3.5 sm:grid-cols-[4.5rem_minmax(0,1.1fr)_minmax(0,1fr)_6rem] sm:gap-6 ${
+                  className={`grid grid-cols-[3.25rem_1fr_auto] items-center gap-3 border-b border-line py-3.5 sm:grid-cols-[4.5rem_minmax(0,1.1fr)_minmax(0,1fr)_6rem] sm:gap-6 ${
                     me?.teamId === t.id ? "-mx-3 rounded-xl border-transparent bg-accent/[0.08] px-3 ring-1 ring-accent/40" : ""
                   }`}
                 >
-                  <span className="flex items-center gap-1.5 font-display text-3xl font-black text-mute tabular sm:text-4xl">
+                  <span className="flex items-center gap-1.5 font-display text-xl text-mute tabular sm:text-3xl">
                     {t.rank}
                     <Move delta={moves.get(t.id)} />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-display text-xl font-bold tracking-wide uppercase sm:text-2xl">
+                    <p className="truncate font-display text-[0.95rem] uppercase sm:text-lg">
                       {t.name}
                       {me?.teamId === t.id && <span className="ml-2 align-middle font-mono text-[0.625rem] text-accent">YOU</span>}
                     </p>
@@ -119,7 +119,7 @@ export function LiveBoard({ initial, me }: { initial: BoardPayload; me: { name: 
                       {t.attendance} att · {t.pitch} pitch · {t.gifting} gift{t.bonus ? ` · ${t.bonus > 0 ? "+" : ""}${t.bonus} bonus` : ""}
                     </p>
                   </div>
-                  <span className="text-right font-display text-3xl font-bold tabular sm:text-4xl">{t.total}</span>
+                  <span className="text-right font-display text-xl tabular sm:text-3xl">{t.total}</span>
                 </motion.li>
               ))}
             </AnimatePresence>
@@ -136,7 +136,7 @@ function PodiumCard({ team, place, mine, move }: { team: TeamScore; place: numbe
   return (
     <motion.div layout="position" layoutId={team.id} transition={{ type: "spring", stiffness: 300, damping: 34 }} className="flex flex-col">
       <div className="mb-3 px-1 text-center">
-        <p className="line-clamp-2 font-display text-[0.95rem] leading-[1.05] font-extrabold tracking-wide break-words uppercase sm:text-3xl">
+        <p className="line-clamp-2 font-display text-[0.62rem] leading-[1.25] break-words uppercase sm:text-lg">
           {team.name}
         </p>
         <p className="mt-1 hidden truncate text-xs text-mute sm:block">{team.members.map((m) => m.name).join(" & ")}</p>
@@ -150,10 +150,10 @@ function PodiumCard({ team, place, mine, move }: { team: TeamScore; place: numbe
         }}
       >
         <span className="absolute inset-x-0 top-0 h-px" style={{ background: color }} />
-        <span className="font-display text-5xl leading-none font-black sm:text-8xl" style={{ color }}>
+        <span className="font-display text-4xl leading-none sm:text-7xl" style={{ color }}>
           {team.rank}
         </span>
-        <span className="mt-1 font-display text-2xl font-bold tabular sm:mt-2 sm:text-4xl">{team.total}</span>
+        <span className="mt-2 font-display text-lg tabular sm:mt-3 sm:text-3xl">{team.total}</span>
         <span className="font-mono text-[0.625rem] tracking-widest text-mute uppercase">points</span>
         {move ? (
           <span className="mt-2">
@@ -172,7 +172,7 @@ function Move({ delta }: { delta?: number }) {
     <motion.span
       initial={{ opacity: 0, y: up ? 6 : -6 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`font-mono text-[0.6875rem] font-semibold ${up ? "text-sage" : "text-danger"}`}
+      className={`font-mono text-[0.6875rem] font-semibold ${up ? "text-fg" : "text-accent"}`}
       aria-label={up ? `up ${delta}` : `down ${-delta}`}
     >
       {up ? "▲" : "▼"}
@@ -185,7 +185,7 @@ function Stat({ label, value, sub, hot }: { label: string; value: string; sub?: 
   return (
     <div>
       <p className="eyebrow">{label}</p>
-      <p className={`mt-1 font-display text-3xl font-bold tabular sm:text-4xl ${hot ? "text-accent" : ""}`}>
+      <p className={`mt-1 font-display text-lg tabular sm:text-3xl ${hot ? "text-accent" : ""}`}>
         {value}
         {sub && <span className="ml-1.5 font-mono text-xs font-normal text-dim">{sub}</span>}
       </p>

@@ -1,38 +1,52 @@
 @import "tailwindcss";
 
+/* Bank Gothic Medium is a licensed font, so it can't ship with the app. Devices that
+   have it installed use it; everyone else gets Michroma, the closest free match. */
+@font-face {
+  font-family: "Bank Gothic";
+  src: local("Bank Gothic Medium BT"), local("BankGothic Md BT"), local("BankGothicBT-Medium"),
+    local("Bank Gothic Medium"), local("BankGothic-Medium");
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
-  /* Palette (as supplied) */
-  --color-carbon-black: #1c1c1c;
-  --color-alabaster-grey: #daddd8;
-  --color-soft-linen: #ecebe4;
-  --color-platinum: #eef0f2;
-  --color-ghost-white: #fafaff;
+  /* BNI: red, black and white */
+  --color-bni-red: #cf2030;
+  --color-bni-red-deep: #a3101e;
+  --color-bni-black: #111111;
+  --color-bni-grey: #707070;
+  --color-bni-white: #ffffff;
 
   /* Surfaces */
-  --color-bg: var(--color-soft-linen);
-  --color-card: var(--color-ghost-white);
-  --color-raised: var(--color-ghost-white);
-  --color-field: var(--color-platinum);
-  --color-tint: var(--color-alabaster-grey);
-  --color-line: rgb(28 28 28 / 0.1);
-  --color-line-strong: rgb(28 28 28 / 0.2);
+  --color-bg: #f4f4f4;
+  --color-card: var(--color-bni-white);
+  --color-raised: var(--color-bni-white);
+  --color-field: #f4f4f4;
+  --color-tint: #e5e5e5;
+  --color-line: rgb(17 17 17 / 0.1);
+  --color-line-strong: rgb(17 17 17 / 0.2);
 
-  /* Ink: carbon black, with greys for secondary text */
-  --color-fg: var(--color-carbon-black);
-  --color-mute: #5e5e5b;
-  --color-dim: #7d7d78;
-  --color-on-accent: var(--color-ghost-white);
-  --color-accent: var(--color-carbon-black);
-  --color-danger: #b3261e;
+  /* Ink */
+  --color-fg: var(--color-bni-black);
+  --color-mute: #555555;
+  --color-dim: #737373;
+  --color-on-accent: var(--color-bni-white);
+  --color-accent: var(--color-bni-red);
+  --color-danger: var(--color-bni-red-deep);
 
-  /* Muted colours, only where scores need telling apart */
-  --color-sage: #4f7d63; /* attendance */
-  --color-iris: #5b5f97; /* gifting */
-  --color-gold: #a17a1f;
-  --color-silver: #7d848c;
-  --color-bronze: #9a6440;
+  /* Where the points come from */
+  --color-attend: var(--color-bni-black);
+  --color-pitch: var(--color-bni-red);
+  --color-gift: var(--color-bni-grey);
+  --color-bonus: #e9a0a6;
 
-  --font-display: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
+  /* Podium */
+  --color-first: var(--color-bni-red);
+  --color-second: var(--color-bni-black);
+  --color-third: var(--color-bni-grey);
+
+  --font-display: "Bank Gothic", "Michroma", "Arial", sans-serif;
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
@@ -49,8 +63,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes pulse-dot {
-    0%, 100% { box-shadow: 0 0 0 0 rgb(28 28 28 / 0.3); }
-    50% { box-shadow: 0 0 0 6px rgb(28 28 28 / 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgb(207 32 48 / 0.35); }
+    50% { box-shadow: 0 0 0 6px rgb(207 32 48 / 0); }
   }
 }
 
@@ -69,8 +83,8 @@
     font-optical-sizing: auto;
     min-height: 100dvh;
     background:
-      radial-gradient(1100px 560px at 90% -10%, var(--color-ghost-white), transparent 65%),
-      radial-gradient(900px 600px at -10% 110%, var(--color-alabaster-grey), transparent 60%),
+      radial-gradient(1100px 560px at 90% -10%, var(--color-bni-white), transparent 65%),
+      radial-gradient(900px 600px at -10% 110%, rgb(207 32 48 / 0.06), transparent 60%),
       var(--color-bg);
     background-attachment: fixed;
     overscroll-behavior-y: none;
@@ -91,6 +105,12 @@
   /* No double-tap-to-zoom delay on taps. */
   button, a, [role="tab"], [role="radio"], [role="option"] {
     touch-action: manipulation;
+  }
+
+  /* Bank Gothic and Michroma come in one weight: never fake a bold. */
+  .font-display {
+    font-synthesis: none;
+    font-weight: 400;
   }
 
   ::selection {
@@ -125,12 +145,7 @@
   background: var(--color-card);
   border: 1px solid var(--color-line);
   border-radius: 20px;
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 12px 32px -20px rgb(28 28 28 / 0.18);
-}
-
-@utility outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--color-fg);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 12px 32px -20px rgb(17 17 17 / 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {
