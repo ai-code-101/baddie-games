@@ -5,8 +5,8 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "The Buddy Games · BNI Achievers",
-  description: "Check in, pitch, gift and climb the board. The BNI Achievers buddy meet-up scoreboard.",
+  title: "The Buddy Games",
+  description: "Check in, pitch, gift and climb the board. The buddy meet-up scoreboard.",
 };
 
 export const viewport: Viewport = {

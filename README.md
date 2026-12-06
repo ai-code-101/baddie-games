@@ -1,4 +1,4 @@
-# The Buddy Games · BNI Achievers
+# The Buddy Games
 
 Scoreboard web app for the BNI Achievers buddy meet-up (Oct ’26 – Mar ’27 buddy list).
 The 25 buddy pairs from the list are the 25 teams.

@@ -36,18 +36,23 @@ export default async function Home() {
 
   return (
     <main className="relative flex min-h-dvh flex-col overflow-hidden">
-      {/* The headline already says the name, so the bar carries the chapter instead. */}
       <header className="border-b-2 border-accent bg-bni-black text-bni-white">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Wordmark
-            label={<span className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase">BNI Achievers</span>}
-          />
+          <Wordmark />
           <Link
             href="/leaderboard"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm transition-colors hover:border-white"
+            aria-label="Live leaderboard"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/25 px-3 py-2 text-sm transition-colors hover:border-white sm:px-4"
           >
             <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
-            Live leaderboard
+            {/* Phones: just the trophy, so the name has room. */}
+            <svg viewBox="0 0 24 24" className="size-[18px] sm:hidden" aria-hidden>
+              <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                <path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5" />
+              </g>
+            </svg>
+            <span className="hidden sm:inline">Live leaderboard</span>
           </Link>
         </div>
       </header>
@@ -61,7 +66,7 @@ export default async function Home() {
               The
               <span className="h-[3px] w-10 bg-accent sm:w-16" aria-hidden />
               <span className="hidden -rotate-2 rounded-full bg-bni-black px-3 py-1 font-mono text-[0.7rem] font-bold tracking-wider text-bni-white shadow-lg sm:inline-block">
-                {ROSTER.length} PAIRS · {PEOPLE.length} ACHIEVERS
+                {ROSTER.length} PAIRS · {PEOPLE.length} PLAYERS
               </span>
             </span>
             <span className="mt-2 block text-[clamp(3rem,15.5vw,6.75rem)]">Buddy</span>
